@@ -1,0 +1,60 @@
+/* Owns: .cta-banner (closing "Book a demo" bands). */
+
+.cta-banner--navy {
+  padding: 80px var(--gutter);
+  background: var(--bg-inverse);
+  color: var(--text-on-inverse);
+}
+
+.cta-banner--navy .cta-banner__title {
+  margin: 0 0 24px;
+  font-size: 38px;
+  line-height: 1.15;
+}
+
+.cta-banner--navy .cta-banner__subtitle {
+  margin: -8px 0 32px;
+  font-size: 18px;
+  color: var(--text-on-inverse-muted);
+}
+
+.cta-banner__phone {
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: var(--text-on-inverse-muted);
+}
+
+.cta-banner--warm {
+  padding: 72px var(--gutter);
+  margin-top: 40px;
+  background: var(--bg-section-warm);
+}
+
+.cta-banner__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cta-banner__text {
+  flex: 1 1 480px;
+  min-width: 0;
+}
+
+.cta-banner--warm .cta-banner__title {
+  margin: 0 0 10px;
+  font-size: 32px;
+}
+
+.cta-banner--warm .cta-banner__subtitle {
+  font-size: 17px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .cta-banner--navy .cta-banner__title {
+    font-size: 30px;
+  }
+}

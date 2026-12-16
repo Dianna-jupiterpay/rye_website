@@ -1,0 +1,134 @@
+/* Owns: .resources-* (Resources + FAQ page only). */
+
+.resources-hero {
+  padding: 64px var(--gutter) 48px;
+}
+
+.resources-hero__label {
+  display: block;
+  margin-bottom: 8px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.resources-hero__search {
+  width: 100%;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-md);
+}
+
+/* ---- FAQ ------------------------------------------------------------- */
+
+.resources-faq {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+.resources-faq__topics {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.resources-faq__topics .eyebrow {
+  margin-bottom: 8px;
+}
+
+.resources-faq__topic {
+  padding: 10px 14px;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 15px;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.resources-faq__topic:hover {
+  background: var(--action-tertiary-bg-hover);
+}
+
+.resources-faq__topic.is-active {
+  background: var(--bg-selected);
+  font-weight: 600;
+}
+
+.resources-faq__list {
+  flex: 3 1 560px;
+  min-width: 0;
+}
+
+.resources-faq__title {
+  margin: 0 0 16px;
+  font-size: 28px;
+}
+
+.resources-faq__empty {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+/* ---- Guides ---------------------------------------------------------- */
+
+.resources-guides__title {
+  margin: 0 0 28px;
+  font-size: 30px;
+}
+
+.resources-guide {
+  flex: 1 1 320px;
+}
+
+.resources-guide__body {
+  padding: 20px;
+}
+
+.resources-guide__kind {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--rocks-700);
+}
+
+.resources-guide__title {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+/* ---- Support box ----------------------------------------------------- */
+
+.resources-support {
+  padding: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  overflow: visible;
+}
+
+.resources-support__text {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.resources-support__title {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.resources-support__sub {
+  font-size: 16px;
+  color: var(--text-secondary);
+}

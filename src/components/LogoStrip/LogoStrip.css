@@ -1,0 +1,31 @@
+/* Owns: .logo-strip (customer logo rows on Home proof bar and Customers). */
+
+.logo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logo-strip__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.logo-strip--sm .logo-strip__logo {
+  width: 120px;
+  height: 48px;
+  background: var(--border-subtle);
+}
+
+.logo-strip--md .logo-strip__logo {
+  width: 132px;
+  height: 56px;
+  background: var(--rocks-100);
+}

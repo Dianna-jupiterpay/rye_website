@@ -1,0 +1,177 @@
+/* Owns: .home-* (Home page only). */
+
+/* ---- Hero ------------------------------------------------------------ */
+
+.home-hero__copy {
+  flex: 1 1 380px;
+}
+
+.home-hero__title {
+  margin: 0 0 20px;
+  font-size: 52px;
+  line-height: 1.08;
+  font-weight: 700;
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.home-hero__phone {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.home-hero__media {
+  flex: 1 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---- Proof bar ------------------------------------------------------- */
+
+.home-proof {
+  padding: 40px var(--gutter);
+}
+
+.home-proof__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-proof__count {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.home-proof__phone {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+/* ---- Shared section headings on Home --------------------------------- */
+
+.home-section-title {
+  font-size: 38px;
+}
+
+.home-section-sub {
+  margin: -20px 0 40px;
+  max-width: 720px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.home-faq__title {
+  margin-bottom: 24px;
+}
+
+/* ---- Platform tabs --------------------------------------------------- */
+
+.home-platform {
+  gap: 40px;
+}
+
+.home-platform__tabs {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-platform__tab {
+  padding: 18px 0;
+  border-top: 1px solid var(--rocks-300);
+}
+
+.home-platform__tab:last-of-type {
+  border-bottom: 1px solid var(--rocks-300);
+}
+
+.home-platform__tab.is-active {
+  border-top: 2px solid var(--border-strong);
+}
+
+.home-platform__tab-btn {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.home-platform__tab.is-active .home-platform__tab-btn {
+  color: var(--text-primary);
+}
+
+.home-platform__tab-btn:hover {
+  color: var(--link-hover);
+}
+
+.home-platform__tab-line {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.home-platform__panel {
+  flex: 2 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---- Switching ------------------------------------------------------- */
+
+.home-switch__copy {
+  flex: 1 1 360px;
+}
+
+.home-switch__title {
+  margin-bottom: 16px;
+  font-size: 38px;
+}
+
+.home-switch__text {
+  margin: 0 0 24px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.home-switch__steps {
+  flex: 1 1 480px;
+}
+
+/* ---- Responsive ------------------------------------------------------ */
+
+@media (max-width: 640px) {
+  .home-hero__title {
+    font-size: 38px;
+  }
+
+  .home-section-title,
+  .home-switch__title {
+    font-size: 30px;
+  }
+}
+
+.home-hero__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: 12px;
+}

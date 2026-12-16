@@ -1,0 +1,35 @@
+/* Owns: .placeholder (grey image / video slots). */
+
+.placeholder {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.placeholder--light {
+  background: var(--rocks-100);
+}
+
+.placeholder--mid {
+  background: var(--border-subtle);
+}
+
+.placeholder--outlined {
+  border: 2px solid var(--rocks-300);
+  font-size: 15px;
+}
+
+.placeholder--rounded {
+  border-radius: var(--radius-lg);
+}
+
+.placeholder--r16-9 { aspect-ratio: 16 / 9; }
+.placeholder--r16-10 { aspect-ratio: 16 / 10; }
+.placeholder--r4-3 { aspect-ratio: 4 / 3; }
+.placeholder--r3-2 { aspect-ratio: 3 / 2; }
+.placeholder--r4-5 { aspect-ratio: 4 / 5; }

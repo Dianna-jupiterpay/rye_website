@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Rye design tokens
+   Source: Rye POS Website Wireframes (design-system vars)
+   Owns: CSS custom properties only. No selectors other than :root.
+   ========================================================================== */
+
+:root {
+  /* Base */
+  --clear-spirits: #ffffff;
+
+  /* Rye */
+  --rye-50: #fff5e9;
+  --rye-100: #f9e4ce;
+  --rye-200: #f5d3ad;
+  --rye-300: #f3c188;
+  --rye-400: #f1ad5d;
+  --rye-500: #ef990f;
+  --rye-600: #ca7800;
+  --rye-700: #a55a00;
+  --rye-800: #803e00;
+  --rye-900: #5b2400;
+  --rye-950: #370e00;
+
+  /* Eggnog */
+  --eggnog-50: #fff6e7;
+  --eggnog-100: #e7ded0;
+  --eggnog-200: #cfc6b9;
+  --eggnog-300: #b7afa3;
+  --eggnog-400: #a0998d;
+  --eggnog-500: #8a8378;
+  --eggnog-600: #746e64;
+  --eggnog-700: #5f5951;
+  --eggnog-800: #4a463e;
+  --eggnog-900: #37332c;
+  --eggnog-950: #25211b;
+
+  /* Navy */
+  --navy-50: #f1f7ff;
+  --navy-100: #d7dfeb;
+  --navy-200: #bbc7d8;
+  --navy-300: #a0b0c6;
+  --navy-400: #8599b5;
+  --navy-500: #6b83a4;
+  --navy-600: #516d94;
+  --navy-700: #385784;
+  --navy-800: #1e4275;
+  --navy-900: #002c65;
+  --navy-950: #061a36;
+
+  /* Mint */
+  --mint-50: #eefaf7;
+  --mint-100: #d4ebe5;
+  --mint-200: #b6ded4;
+  --mint-300: #96d1c2;
+  --mint-400: #70c4b2;
+  --mint-500: #3eb8a1;
+  --mint-600: #229884;
+  --mint-700: #007a68;
+  --mint-800: #005c4d;
+  --mint-900: #004034;
+  --mint-950: #00261d;
+
+  /* Rocks */
+  --rocks-50: #f6f7f8;
+  --rocks-100: #e4e4e9;
+  --rocks-200: #d1d2db;
+  --rocks-300: #b7b8c1;
+  --rocks-400: #9e9fa7;
+  --rocks-500: #86878e;
+  --rocks-600: #6e6f75;
+  --rocks-700: #57585e;
+  --rocks-800: #424247;
+  --rocks-900: #2d2e32;
+  --rocks-950: #1a1a1e;
+
+  /* Bitters */
+  --bitters-50: #fff2ef;
+  --bitters-100: #f7d7d3;
+  --bitters-200: #ecbbb4;
+  --bitters-300: #e29e95;
+  --bitters-400: #d98076;
+  --bitters-500: #ce6056;
+  --bitters-600: #c33a34;
+  --bitters-700: #a22723;
+  --bitters-800: #801615;
+  --bitters-900: #5f0709;
+  --bitters-950: #3f0001;
+
+  /* Semantic */
+  --bg-page: #fff6e7;
+  --bg-surface: #ffffff;
+  --bg-section-warm: #f9e4ce;
+  --bg-section-cool: #f6f7f8;
+  --bg-brand: #ef990f;
+  --bg-inverse: #002c65;
+  --bg-accent: #3eb8a1;
+  --bg-selected: #d7dfeb;
+  --bg-highlight: #f5d3ad;
+  --bg-disabled: #e4e4e9;
+  --text-primary: #002c65;
+  --text-secondary: #385784;
+  --text-muted: #6e6f75;
+  --text-accent: #a55a00;
+  --text-on-brand: #002c65;
+  --text-on-inverse: #fff6e7;
+  --text-on-inverse-muted: #bbc7d8;
+  --text-disabled: #6e6f75;
+  --link: #002c65;
+  --link-hover: #a55a00;
+  --link-visited: #385784;
+  --link-on-inverse: #f1ad5d;
+  --border-subtle: #d1d2db;
+  --border-control: #86878e;
+  --border-strong: #002c65;
+  --focus-ring: #002c65;
+  --focus-ring-on-dark: #ef990f;
+  --action-primary-bg: #ef990f;
+  --action-primary-bg-hover: #f1ad5d;
+  --action-primary-bg-pressed: #ca7800;
+  --action-primary-text: #002c65;
+  --action-primary-text-pressed: #061a36;
+  --action-secondary-bg: #002c65;
+  --action-secondary-bg-hover: #1e4275;
+  --action-secondary-bg-pressed: #061a36;
+  --action-secondary-text: #fff6e7;
+  --action-tertiary-bg-hover: #f1f7ff;
+  --action-tertiary-bg-pressed: #d7dfeb;
+  --success-bg: #eefaf7;
+  --success-border: #3eb8a1;
+  --success-icon: #007a68;
+  --success-text: #005c4d;
+  --warning-bg: #fff5e9;
+  --warning-border: #ef990f;
+  --warning-icon: #a55a00;
+  --warning-text: #803e00;
+  --error-bg: #fff2ef;
+  --error-border: #c33a34;
+  --error-icon: #c33a34;
+  --error-text: #a22723;
+  --info-bg: #f1f7ff;
+  --info-border: #6b83a4;
+  --info-icon: #385784;
+  --info-text: #002c65;
+  --overlay-scrim: #002c6599;
+
+  /* Layout + type (added for the React build) */
+  --font-sans: "Inter", Arial, sans-serif;
+  --container-max: 1200px;
+  --container-narrow: 860px;
+  --gutter: 24px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+}

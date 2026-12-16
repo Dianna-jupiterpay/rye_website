@@ -1,0 +1,81 @@
+/* Owns: .demo-form (Book a demo form). */
+
+.demo-form {
+  flex: 1 1 460px;
+  min-width: 0;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+}
+
+.demo-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.demo-form__field {
+  flex: 1 1 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.demo-form__field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.demo-form__field input,
+.demo-form__field select,
+.demo-form__field textarea {
+  font: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-md);
+}
+
+.demo-form__field textarea {
+  resize: vertical;
+}
+
+.demo-form__field input:focus-visible,
+.demo-form__field select:focus-visible,
+.demo-form__field textarea:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.demo-form__field [aria-invalid="true"] {
+  border-color: var(--error-border);
+}
+
+.demo-form__error {
+  font-size: 14px;
+  color: var(--error-text);
+}
+
+.demo-form__submit {
+  padding: 15px 28px;
+}
+
+.demo-form--done {
+  justify-content: center;
+}
+
+.demo-form__done-title {
+  font-size: 24px;
+}
+
+.demo-form__done-text {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}

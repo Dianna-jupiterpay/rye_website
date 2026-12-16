@@ -1,0 +1,63 @@
+/* Owns: .feature-hero, .feature-steps, .feature-quote, .feature-subtitle, .feature-related (Feature detail template). */
+
+.feature-hero {
+  padding-top: 48px;
+}
+
+.feature-hero__crumbs {
+  margin: 0 0 24px;
+  font-size: 14px;
+  color: var(--rocks-700);
+}
+
+.feature-hero__crumbs a {
+  color: var(--text-secondary);
+}
+
+.feature-hero__copy {
+  flex: 1 1 380px;
+}
+
+.feature-hero__media {
+  flex: 1 1 520px;
+}
+
+.feature-steps__title {
+  margin: 0 0 12px;
+  font-size: 30px;
+}
+
+.feature-steps__lead {
+  max-width: 60ch;
+  margin: 0 0 40px;
+}
+
+.feature-quote {
+  gap: 40px;
+}
+
+.feature-quote__media,
+.feature-quote__text {
+  flex: 1 1 420px;
+}
+
+.feature-quote__quote {
+  margin: 0 0 16px;
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+.feature-quote__name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.feature-subtitle {
+  margin: 0 0 20px;
+  font-size: 30px;
+}
+
+.feature-related__title {
+  margin: 0 0 24px;
+  font-size: 26px;
+}

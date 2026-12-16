@@ -1,0 +1,116 @@
+/* Owns: .site-header, .site-nav (top bar + main navigation). */
+
+.site-header {
+  width: 100%;
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.site-header__bar {
+  padding: 9px 16px;
+  background: var(--bg-inverse);
+  color: var(--text-on-inverse);
+  font-size: 13px;
+  text-align: center;
+}
+
+.site-header__bar a {
+  color: var(--text-on-inverse);
+  text-decoration: none;
+}
+
+.site-header__bar a:hover {
+  color: var(--link-on-inverse);
+}
+
+.site-nav {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 16px var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-nav__logo {
+  width: 96px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.site-nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: center;
+}
+
+.site-nav__link {
+  padding: 6px 0;
+  font-size: 15px;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav__link:hover {
+  color: var(--link-hover);
+}
+
+.site-nav__link.is-active {
+  font-weight: 700;
+  border-bottom-color: var(--rye-600);
+}
+
+.site-nav__toggle {
+  display: none;
+  padding: 8px 14px;
+  background: none;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+/* ---- Mobile ---------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .site-nav {
+    gap: 12px;
+  }
+
+  .site-nav__cta {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .site-nav__toggle {
+    display: inline-block;
+    order: 3;
+  }
+
+  .site-nav__links {
+    order: 4;
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .site-nav__links.is-open {
+    display: flex;
+  }
+}

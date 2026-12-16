@@ -1,0 +1,76 @@
+/* Owns: .why-* (Why Rye page only). */
+
+.why-hero__lead {
+  margin: 0 auto 36px;
+}
+
+.why-hero__transcript-toggle {
+  margin-top: 14px;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--rocks-700);
+  cursor: pointer;
+}
+.why-hero__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+  background: #000;
+}
+.why-hero__transcript-toggle:hover {
+  color: var(--link-hover);
+}
+
+.why-hero__transcript {
+  margin-top: 16px;
+  padding: 20px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.why-founder__media {
+  flex: 1 1 380px;
+}
+
+.why-founder__copy {
+  flex: 1 1 480px;
+}
+
+.why-founder__name {
+  margin-bottom: 16px;
+}
+
+.why-founder__text {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.why-founder__text + .why-founder__text {
+  margin-top: 16px;
+}
+
+.why-pillar {
+  flex: 1 1 300px;
+}
+
+.why-pillar__title {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.why-pillar__body {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}

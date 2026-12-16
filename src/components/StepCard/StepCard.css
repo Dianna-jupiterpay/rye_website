@@ -1,0 +1,67 @@
+/* Owns: .step-card (numbered onboarding / how-it-works steps). */
+
+.step-card {
+  min-width: 0;
+}
+
+.step-card--outline {
+  flex: 1 1 200px;
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.step-card--filled {
+  flex: 1 1 240px;
+  padding: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.step-card--image {
+  flex: 1 1 280px;
+}
+
+.step-card__image {
+  margin-bottom: 16px;
+}
+
+.step-card__number {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--rocks-700);
+}
+
+.step-card--filled .step-card__number {
+  margin-bottom: 8px;
+  font-size: 28px;
+  color: var(--rye-600);
+}
+
+.step-card__title {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.step-card--filled .step-card__title,
+.step-card--image .step-card__title {
+  font-size: 19px;
+}
+
+.step-card--filled .step-card__title {
+  margin-bottom: 8px;
+}
+
+.step-card__body {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.step-card__meta {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--rocks-700);
+}

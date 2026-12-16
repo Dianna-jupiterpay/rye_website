@@ -1,0 +1,66 @@
+/* Owns: .demo-page (Book a demo page layout). The form itself is .demo-form. */
+
+.demo-page {
+  padding: 64px var(--gutter) 80px;
+}
+
+.demo-page__row {
+  gap: 56px;
+}
+
+.demo-page__intro {
+  flex: 1 1 420px;
+}
+
+.demo-page__lead {
+  margin-bottom: 40px;
+}
+
+.demo-page__next-title {
+  margin: 0 0 20px;
+  font-size: 20px;
+}
+
+.demo-page__steps {
+  margin: 0 0 40px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.demo-page__step {
+  display: flex;
+  gap: 16px;
+}
+
+.demo-page__step-num {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--border-subtle);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.demo-page__step-text {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.demo-page__call {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.demo-page__call a {
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+}
