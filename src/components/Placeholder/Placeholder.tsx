@@ -1,6 +1,6 @@
 import './Placeholder.css';
 
-type Ratio = '16/9' | '16/10' | '4/3' | '3/2' | '4/5';
+type Ratio = '16/9' | '16/10' | '4/3' | '3/2' | '4/5' | '3/1';
 type Tone = 'light' | 'mid';
 
 interface PlaceholderProps {

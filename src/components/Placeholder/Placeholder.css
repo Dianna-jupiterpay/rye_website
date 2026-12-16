@@ -105,7 +105,9 @@ img {
   text-transform: uppercase;
   color: var(--text-accent);
 }
-
+.placeholder--r3-1 {
+  aspect-ratio: 3 / 1;
+}
 .page-title {
   margin: 0 0 16px;
   font-size: 48px;

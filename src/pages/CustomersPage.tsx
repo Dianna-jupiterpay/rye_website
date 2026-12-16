@@ -21,7 +21,7 @@ export default function CustomersPage() {
           <p className="eyebrow">Customers</p>
           <h1 className="page-title">Independent liquor stores run on Rye</h1>
           <p className="lead customers-hero__lead">Real owners, real stores, in their own words.</p>
-          <LogoStrip count={8} size="md" />
+          <LogoStrip count={8} />
         </div>
       </section>
 

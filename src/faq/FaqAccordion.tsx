@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { getFaqsByScope, type FaqItem } from './faqData';
+import { getFaqsByScope } from './faqData';
+import type { FaqItem } from '../types/site';
 import './FaqAccordion.css';
 
 type FaqAccordionProps = {
