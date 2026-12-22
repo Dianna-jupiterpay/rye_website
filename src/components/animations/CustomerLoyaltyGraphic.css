@@ -1,0 +1,116 @@
+/* Customer loyalty graphic: flat, front-facing POS terminal.
+   Colors read the Rye tokens (rye-color-tokens.css). The hex after each
+   token is a fallback for pages where the tokens are not loaded. */
+.cl-graphic {
+  --cl-ink: var(--navy-900, #002c65);
+  --cl-on-dark: var(--eggnog-50, #fff6e7);
+  --cl-loop: 9s;
+
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+
+/* Square, to match the dual pricing steps. The class is doubled so this
+   wins over the 4/3 ratio in StepCard.css. */
+.cl-graphic.cl-graphic { aspect-ratio: 1 / 1; }
+
+/* Terminal */
+.cl-shadow { fill: var(--navy-900, #002c65); opacity: .16; }
+.cl-body { fill: var(--rocks-950, #1a1a1e); }
+.cl-edge { fill: none; stroke: var(--rocks-700, #57585e); stroke-width: 2.5; }
+.cl-neck { fill: var(--rocks-800, #424247); }
+.cl-neck-shade { fill: var(--rocks-950, #1a1a1e); opacity: .55; }
+.cl-base { fill: var(--rocks-900, #2d2e32); }
+.cl-base-light { fill: none; stroke: var(--rocks-600, #6e6f75); stroke-width: 2.5; stroke-linecap: round; }
+.cl-cam { fill: var(--rocks-700, #57585e); }
+.cl-led { fill: var(--mint-500, #3eb8a1); }
+
+/* Screen header */
+.cl-screen { fill: var(--clear-spirits, #ffffff); }
+.cl-bar { fill: var(--navy-50, #f1f7ff); }
+.cl-title { fill: var(--cl-ink); font-size: 30px; font-weight: 600; }
+.cl-icon { fill: none; stroke: var(--cl-ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.cl-heart { fill: var(--cl-ink); }
+.cl-close { fill: none; stroke: var(--rocks-600, #6e6f75); stroke-width: 3; stroke-linecap: round; }
+
+/* Action row */
+.cl-radio { fill: var(--clear-spirits, #ffffff); stroke: var(--cl-ink); stroke-width: 3; }
+.cl-radio-dot { fill: var(--cl-ink); }
+.cl-text { fill: var(--cl-ink); font-size: 29px; }
+.cl-input { fill: var(--rocks-50, #f6f7f8); stroke: var(--rocks-500, #86878e); stroke-width: 2; }
+.cl-input-text { fill: var(--cl-ink); font-size: 31px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cl-button { fill: var(--rye-500, #ef990f); }
+.cl-button--done { fill: var(--mint-500, #3eb8a1); }
+.cl-button-text { fill: var(--cl-ink); font-size: 27px; font-weight: 600; text-anchor: middle; }
+.cl-tap { fill: var(--cl-ink); opacity: 0; }
+
+/* Customer table */
+.cl-thead { fill: var(--navy-900, #002c65); }
+.cl-th { fill: var(--cl-on-dark); font-size: 27px; font-weight: 600; }
+.cl-end { text-anchor: end; }
+.cl-line { stroke: var(--rocks-200, #d1d2db); stroke-width: 1.5; }
+.cl-check { fill: var(--navy-100, #d7dfeb); stroke: var(--cl-ink); stroke-width: 2; }
+.cl-check--head { stroke: none; }
+.cl-tick { fill: none; stroke: var(--cl-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.cl-name { fill: var(--cl-ink); font-size: 29px; font-weight: 600; }
+.cl-points { fill: var(--cl-ink); font-size: 32px; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.cl-points--new { fill: var(--mint-800, #005c4d); font-weight: 600; }
+.cl-points--done { font-weight: 600; }
+.cl-pill { fill: var(--mint-500, #3eb8a1); }
+
+/* The styles above are the finished state, so reduced-motion
+   visitors get a complete still picture. */
+.cl-old,
+.cl-apply { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cl-digit,
+  .cl-preview,
+  .cl-old,
+  .cl-done {
+    animation-duration: var(--cl-loop);
+    animation-iteration-count: infinite;
+    animation-delay: calc(var(--i, 0) * .12s);
+    animation-fill-mode: backwards;
+  }
+  .cl-digit { animation-name: cl-digit; animation-timing-function: step-end; }
+  .cl-preview { animation-name: cl-preview; animation-timing-function: ease-out; }
+  .cl-old { animation-name: cl-old; animation-timing-function: linear; }
+  .cl-done { animation-name: cl-done; animation-timing-function: ease-out; }
+
+  .cl-tap { animation: cl-tap var(--cl-loop) ease-out infinite; }
+  .cl-apply { animation: cl-apply var(--cl-loop) linear infinite; }
+  .cl-applied { animation: cl-applied var(--cl-loop) linear infinite; }
+
+  .cl-graphic:not(.is-playing) * { animation-play-state: paused; }
+}
+
+/* 1. New balance is typed in */
+@keyframes cl-digit { 0% { fill-opacity: 0; } 10% { fill-opacity: 1; } 94%, 100% { fill-opacity: 0; } }
+
+/* 2. New points fill in down the list */
+@keyframes cl-preview {
+  0%, 20% { opacity: 0; transform: translateY(12px); }
+  25%, 91% { opacity: 1; transform: none; }
+  94%, 100% { opacity: 0; transform: none; }
+}
+
+/* 3. Apply is tapped */
+@keyframes cl-tap {
+  0%, 42% { opacity: 0; transform: scale(.15); }
+  44% { opacity: .35; transform: scale(.4); }
+  49%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes cl-apply { 0%, 46% { opacity: 1; } 48%, 91% { opacity: 0; } 94%, 100% { opacity: 1; } }
+@keyframes cl-applied { 0%, 46% { opacity: 0; } 48%, 91% { opacity: 1; } 94%, 100% { opacity: 0; } }
+
+/* 4. Each balance updates */
+@keyframes cl-old { 0%, 50% { opacity: 1; } 52%, 91% { opacity: 0; } 94%, 100% { opacity: 1; } }
+@keyframes cl-done {
+  0%, 50% { opacity: 0; transform: scale(.4); }
+  53% { opacity: 1; transform: scale(1.12); }
+  55%, 91% { opacity: 1; transform: scale(1); }
+  94%, 100% { opacity: 0; transform: scale(1); }
+}

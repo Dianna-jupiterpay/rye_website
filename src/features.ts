@@ -1,21 +1,29 @@
 import type { Feature, FeatureDetail, FeatureGroup } from './types/site.ts';
+import caseBreakingPhoto from '../assets/case-breaking.png';
+import dualPricingPhoto from '../assets/payment.png';
+import customerLoyaltyPhoto from '../assets/customer.png';
+import multiStorePhoto from '../assets/loyalty.png';
+import dualpricing_1 from '../assets/DualPricing.png';
+import dualpricing_2 from '../assets/stock_1.jpg';
+import giftCardsHero from '../assets/giftcards.png';
+
 
 export const FEATURE_GROUPS: FeatureGroup[] = [
   {
     title: 'Sell at the counter',
     features: [
       { slug: 'integrated-payments', name: 'Integrated payments', line: 'Accept every major card and wallet, with processing built into your POS.' },
-      { slug: 'dual-pricing', name: 'Dual pricing', line: 'Offer a cash price automatically, and keep more of every sale.', photo: 'Photo: regular at checkout' },
-      { slug: 'customer-loyalty', name: 'Customer loyalty', line: 'Know your regulars, what they buy and what brings them back.', photo: 'Photo: Friday tasting' },
-      { slug: 'gift-cards', name: 'Gift cards', line: 'Sell and redeem gift cards right at the counter.' },
+      { slug: 'dual-pricing', name: 'Dual pricing', line: 'Offer a cash price automatically, and keep more of every sale.',   photo: dualPricingPhoto  },
+      { slug: 'customer-loyalty', name: 'Customer loyalty', line: 'Know your regulars, what they buy and what brings them back.', photo: customerLoyaltyPhoto  },
+      { slug: 'gift-cards', name: 'Gift cards', line: 'Sell and redeem gift cards right at the counter.', photo: giftCardsHero},
     ],
   },
   {
     title: 'Keep the shelves right',
     features: [
-      { slug: 'inventory-management', name: 'Inventory management', line: 'Know what you have and where it is, across every location.' },
-      { slug: 'case-breaking', name: 'Case breaking', line: 'Receive by the case. Sell by the bottle. Inventory stays accurate.', photo: 'Photo: case to shelf' },
-      { slug: 'ai-receiving', name: 'AI receiving', line: 'Check in vendor deliveries faster, with AI-assisted receiving.' },
+      { slug: 'inventory-management', name: 'Inventory management', line: 'Know what you have and where it is, across every location.',   photo: multiStorePhoto },
+      { slug: 'case-breaking', name: 'Case breaking', line: 'Receive by the case. Sell by the bottle. Inventory stays accurate.',   photo: caseBreakingPhoto },
+      { slug: 'ai-receiving', name: 'AI receiving', line: 'Check in vendor deliveries faster, with AI-assisted receiving.' ,  photo: caseBreakingPhoto},
       { slug: 'mobile-inventory', name: 'Mobile inventory', line: 'Count and look up stock from the aisle on a handheld.' },
     ],
   },
@@ -25,7 +33,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       { slug: 'real-time-reporting', name: 'Real-time reporting', line: 'See sales, top movers and stock on hand as the day happens.' },
       { slug: 'exception-reporting', name: 'Exception reporting', line: 'Spot voids, returns and other exceptions as they happen.' },
       { slug: 'tax-reporting', name: 'Tax reporting', line: 'Pull the tax numbers you need without a spreadsheet.' },
-      { slug: 'multi-store-management', name: 'Multi-store management', line: 'Run every location from one clear view.', photo: 'Photo: owner after close' },
+      { slug: 'multi-store-management', name: 'Multi-store management', line: 'Run every location from one clear view.', photo: multiStorePhoto },
     ],
   },
 ];
@@ -73,15 +81,15 @@ const HOW_IT_WORKS: Record<string, HowItWorks> = {
       { number: '03', title: 'Take every sale the same way', body: 'Online orders arrive with the correct tender applied, and receipts print exactly how you set them.' },
     ],
   },
-  'dual-pricing': {
-    stepsTitle: 'How dual pricing works in Rye',
-    stepsLead: 'Set your pricing once. Rye carries it through every checkout.',
-    steps: [
-      { number: '01', title: 'Establish your pricing', body: 'Set up cash and card prices in the POS, with matching shelf labels.' },
-      { number: '02', title: 'The customer chooses', body: 'Both totals are shown clearly at checkout, before they pay.' },
-      { number: '03', title: 'Rye applies the right price', body: 'At tender, the correct price is applied for the payment method.' },
-    ],
-  },
+'dual-pricing': {
+  stepsTitle: 'How dual pricing works in Rye',
+  stepsLead: 'Set your pricing once. Rye carries it through every checkout.',
+  steps: [
+    { number: '01', title: 'Establish your pricing', body: 'Set up cash and card prices in the POS, with matching shelf labels.', photo: dualpricing_1 },
+    { number: '02', title: 'The customer chooses', body: 'Both totals are shown clearly at checkout, before they pay.', photo: dualpricing_2 },
+    { number: '03', title: 'Rye applies the right price', body: 'At tender, the correct price is applied for the payment method.'},
+  ],
+},
   'customer-loyalty': {
     stepsTitle: 'How customer loyalty works in Rye',
     stepsLead: 'Every profile, price and purchase stays connected, so your team can serve people personally.',
@@ -97,7 +105,7 @@ const HOW_IT_WORKS: Record<string, HowItWorks> = {
     steps: [
       { number: '01', title: 'Sell the gift card', body: 'A customer buys a gift card through Rye at any of your stores.' },
       { number: '02', title: 'Redeem at any participating store', body: 'The balance stays connected and ready to use across every location in the shared program.' },
-      { number: '03', title: 'Rye handles the pooling', body: 'When value moves between stores, Rye accounts for the funds.' },
+      { number: '03', title: 'Rye handles the pooling', body: 'When value moves between stores, Rye accounts for the funds.' , photo: giftCardsHero },
     ],
   },
 

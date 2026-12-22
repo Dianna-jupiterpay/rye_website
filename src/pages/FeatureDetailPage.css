@@ -61,3 +61,11 @@
   margin: 0 0 24px;
   font-size: 26px;
 }
+
+.feature-hero__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}

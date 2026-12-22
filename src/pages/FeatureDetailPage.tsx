@@ -9,6 +9,7 @@ import { ROUTES } from '../data/site';
 import type { Feature } from '../types/site.ts';
 import NotFoundPage from './NotFoundPage';
 import './FeatureDetailPage.css';
+import { FEATURE_HERO_MEDIA, FEATURE_STEP_MEDIA } from '../data/featureMedia';
 
 /** One template for every feature page (/features/:slug). */
 export default function FeatureDetailPage() {
@@ -20,6 +21,7 @@ export default function FeatureDetailPage() {
   const detail = buildFeatureDetail(feature);
   const related = detail.related.map(getFeature).filter((f): f is Feature => f !== undefined);
   const { quote } = detail;
+  const HeroMedia = FEATURE_HERO_MEDIA[feature.slug];
 
   return (
     <>
@@ -35,7 +37,13 @@ export default function FeatureDetailPage() {
               <ButtonLink to={ROUTES.demo}>Book a demo</ButtonLink>
             </div>
             <div className="feature-hero__media">
-              <Placeholder label={detail.heroImage} ratio="16/10" outlined />
+              {HeroMedia ? (
+                <HeroMedia />
+              ) : feature.photo ? (
+                <img src={feature.photo} alt="" className="feature-hero__photo" />
+              ) : (
+                <Placeholder label={detail.heroImage} ratio="16/10" outlined />
+              )}
             </div>
           </div>
         </div>
@@ -47,8 +55,13 @@ export default function FeatureDetailPage() {
           <h2 className="feature-steps__title">{detail.stepsTitle}</h2>
           <p className="lead feature-steps__lead">{detail.stepsLead}</p>
           <div className="card-row">
-            {detail.steps.map((s) => (
-              <StepCard key={s.number} step={s} variant="image" />
+              {detail.steps.map((s) => (
+              <StepCard
+                key={s.number}
+                step={s}
+                variant="image"
+                media={FEATURE_STEP_MEDIA[feature.slug]?.[s.number]}
+              />
             ))}
           </div>
         </div>

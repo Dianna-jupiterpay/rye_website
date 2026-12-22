@@ -11,7 +11,13 @@
   overflow: hidden;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-
+.feature-card__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
 .feature-card:hover {
   color: var(--text-primary);
   border-color: var(--border-control);

@@ -1,0 +1,81 @@
+/* Dual pricing graphic: flat, front-facing POS terminal.
+   Colors read the Rye tokens (rye-color-tokens.css). The hex after each
+   token is a fallback for pages where the tokens are not loaded. */
+.dp-graphic {
+  --dp-ink: var(--navy-900, #002c65);
+  --dp-on-dark: var(--eggnog-50, #fff6e7);
+  --dp-loop: 7.5s;
+
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+
+/* Square, to match the photos on the dual pricing steps. The class is
+   doubled so this wins over the 4/3 ratio in StepCard.css. */
+.dp-graphic.dp-graphic { aspect-ratio: 1 / 1; }
+
+/* Terminal */
+.dp-shadow { fill: var(--navy-900, #002c65); opacity: .16; }
+.dp-body { fill: var(--rocks-950, #1a1a1e); }
+.dp-edge { fill: none; stroke: var(--rocks-700, #57585e); stroke-width: 2.5; }
+.dp-neck { fill: var(--rocks-800, #424247); }
+.dp-neck-shade { fill: var(--rocks-950, #1a1a1e); opacity: .55; }
+.dp-base { fill: var(--rocks-900, #2d2e32); }
+.dp-base-light { fill: none; stroke: var(--rocks-600, #6e6f75); stroke-width: 2.5; stroke-linecap: round; }
+.dp-cam { fill: var(--rocks-700, #57585e); }
+.dp-led { fill: var(--mint-500, #3eb8a1); }
+
+/* Pricing screen */
+.dp-screen { fill: var(--clear-spirits, #ffffff); }
+.dp-bar { fill: var(--navy-50, #f1f7ff); }
+.dp-title { fill: var(--dp-ink); font-size: 30px; font-weight: 600; }
+.dp-thead { fill: var(--navy-900, #002c65); }
+.dp-th { fill: var(--dp-on-dark); font-size: 30px; font-weight: 600; text-anchor: end; }
+.dp-line { stroke: var(--rocks-200, #d1d2db); stroke-width: 1.5; }
+.dp-label { fill: var(--dp-ink); font-size: 34px; font-weight: 600; }
+.dp-value { fill: var(--dp-ink); font-size: 34px; text-anchor: end; font-variant-numeric: tabular-nums; }
+.dp-value--after { fill: var(--mint-800, #005c4d); font-weight: 600; }
+
+/* Total */
+.dp-total-bg { fill: var(--rye-100, #f9e4ce); }
+.dp-total-pill { fill: var(--mint-500, #3eb8a1); }
+.dp-label--total { font-size: 46px; }
+.dp-value--total { fill: var(--dp-ink); font-size: 50px; font-weight: 600; }
+
+/* The styles above are the finished state, so reduced-motion
+   visitors get a complete still picture. */
+.dp-before { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dp-row,
+  .dp-before,
+  .dp-after {
+    animation-duration: var(--dp-loop);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-delay: calc(var(--i, 0) * .12s);
+    animation-fill-mode: backwards;
+  }
+  .dp-row { animation-name: dp-row; }
+  .dp-before { animation-name: dp-before; }
+  .dp-after { animation-name: dp-after; transform-box: fill-box; transform-origin: center; }
+
+  .dp-graphic:not(.is-playing) * { animation-play-state: paused; }
+}
+
+/* Rows slide in, hold, then slide out */
+@keyframes dp-row {
+  0% { opacity: 0; transform: translateX(-26px); }
+  8%, 90% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateX(-26px); }
+}
+
+/* Cash column switches from the card price to the cash price */
+@keyframes dp-before { 0%, 40% { opacity: 1; } 46%, 100% { opacity: 0; } }
+@keyframes dp-after {
+  0%, 44% { opacity: 0; transform: scale(1); }
+  52% { opacity: 1; transform: scale(1.08); }
+  58%, 100% { opacity: 1; transform: scale(1); }
+}

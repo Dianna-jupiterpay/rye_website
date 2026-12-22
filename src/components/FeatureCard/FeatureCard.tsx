@@ -18,7 +18,14 @@ export default function FeatureCard({ feature, variant = 'icon' }: FeatureCardPr
   return (
     <Link to={ROUTES.feature(feature.slug)} className={`feature-card feature-card--${variant}`}>
       {variant === 'photo' && (
-        <Placeholder label={feature.photo ?? `Photo: ${feature.name}`} ratio="4/3" rounded={false} />
+          feature.photo ? (
+            <img
+              src={feature.photo}
+              alt=""
+              className="feature-card__photo"
+              loading="lazy"
+            />
+          ) : ( <Placeholder  label={`Photo: ${feature.name}`}  ratio="4/3" rounded={false}  /> )
       )}
       <div className="feature-card__body">
         {variant === 'icon' && <div className="feature-card__icon" aria-hidden="true" />}

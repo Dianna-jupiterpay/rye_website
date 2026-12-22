@@ -1,0 +1,133 @@
+/* Integrated payments graphic.
+   Colors read the Rye tokens (rye-color-tokens.css). The hex after each
+   token is a fallback for pages where the tokens are not loaded. */
+.ip-graphic {
+  --ip-accent: var(--rye-500, #ef990f);
+  --ip-ok: var(--mint-500, #3eb8a1);
+  --ip-ink: var(--navy-900, #002c65);
+  --ip-on-deck: var(--eggnog-50, #fff6e7);
+  --ip-loop: 9s;
+  --ip-gear-speed: 14s;
+
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+/* Gradient stops */
+.ip-c-rim1 { stop-color: var(--clear-spirits, #ffffff); }
+.ip-c-rim2 { stop-color: var(--clear-spirits, #ffffff); }
+.ip-c-rim3 { stop-color: var(--rocks-300, #b7b8c1); }
+.ip-c-rim4 { stop-color: var(--rocks-200, #d1d2db); }
+.ip-c-deck1 { stop-color: var(--navy-900, #002c65); }
+.ip-c-deck2 { stop-color: var(--navy-900, #002c65); }
+.ip-c-deck3 { stop-color: var(--navy-800, #1e4275); }
+.ip-c-deck4 { stop-color: var(--navy-950, #061a36); }
+.ip-c-deck5 { stop-color: var(--navy-950, #061a36); }
+.ip-c-side1 { stop-color: var(--rocks-700, #57585e); }
+.ip-c-side2 { stop-color: var(--rocks-900, #2d2e32); }
+.ip-c-body1 { stop-color: var(--rocks-900, #2d2e32); }
+.ip-c-body2 { stop-color: var(--rocks-950, #1a1a1e); }
+.ip-c-scr1 { stop-color: var(--clear-spirits, #ffffff); }
+.ip-c-scr2 { stop-color: var(--eggnog-50, #fff6e7); }
+.ip-c-card1 { stop-color: var(--rye-400, #f1ad5d); }
+.ip-c-card2 { stop-color: var(--rye-500, #ef990f); }
+
+/* Platforms, labels, cables */
+.ip-shadow { fill: var(--navy-900, #002c65); opacity: .14; }
+.ip-contact { fill: var(--navy-950, #061a36); opacity: .7; }
+.ip-label { fill: var(--ip-on-deck); font-size: 17px; font-weight: 600; }
+.ip-halo { fill: none; stroke: var(--ip-accent); stroke-width: 3; opacity: 1; }
+.ip-halo2 { --ip-on: .22; fill: var(--ip-accent); opacity: .22; }
+.ip-wire { fill: none; stroke: var(--navy-200, #bbc7d8); stroke-width: 5; stroke-linejoin: round; }
+.ip-pulse { fill: none; stroke: var(--ip-accent); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 9 41; }
+
+/* Gear */
+.ip-gear-side { fill: var(--rye-700, #a55a00); fill-rule: evenodd; }
+.ip-gear-edge { fill: var(--rye-300, #f3c188); fill-rule: evenodd; }
+.ip-gear-top { fill: var(--ip-accent); fill-rule: evenodd; }
+
+/* Terminal */
+.ip-edge { fill: none; stroke: var(--rocks-600, #6e6f75); stroke-width: 3; }
+.ip-cam, .ip-slot { fill: var(--rocks-600, #6e6f75); }
+.ip-head { fill: var(--ip-ink); font-size: 15.5px; font-weight: 600; }
+.ip-track, .ip-row { fill: var(--navy-100, #d7dfeb); }
+.ip-bar { fill: var(--ip-accent); transform-origin: 25px 0; }
+.ip-row-on { fill: var(--mint-100, #d4ebe5); }
+.ip-rowtext { fill: var(--ip-ink); font-size: 14.5px; font-weight: 500; }
+.ip-dot { fill: var(--rocks-500, #86878e); }
+.ip-ok { fill: var(--ip-ok); }
+.ip-knob { fill: var(--clear-spirits, #ffffff); }
+.ip-tick { fill: none; stroke: var(--ip-ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ip-big { stroke-width: 4.5; }
+.ip-btn { fill: var(--navy-900, #002c65); }
+.ip-btn-on { fill: var(--ip-ok); }
+.ip-btntext { fill: var(--ip-on-deck); font-size: 16px; font-weight: 600; text-anchor: middle; }
+.ip-btntext.ip-done { fill: var(--ip-ink); }
+.ip-wait { opacity: 0; }
+.ip-wave { fill: none; stroke: var(--rye-600, #ca7800); stroke-width: 6; stroke-linecap: round; }
+
+/* Card */
+.ip-cardside { fill: var(--rye-700, #a55a00); }
+.ip-chip { fill: var(--eggnog-50, #fff6e7); }
+.ip-chipline { fill: none; stroke: var(--rye-700, #a55a00); stroke-width: 1.5; }
+.ip-digits { fill: none; stroke: var(--ip-ink); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1 9; }
+.ip-digits.ip-thin { stroke-width: 5; stroke-dasharray: none; opacity: .7; }
+.ip-nfc { fill: none; stroke: var(--ip-ink); stroke-width: 3; stroke-linecap: round; }
+
+/* Motion. The styles above are the finished state, so reduced-motion
+   visitors get a complete still picture. */
+@media (prefers-reduced-motion: no-preference) {
+  .ip-spin { animation: ip-spin var(--ip-gear-speed) linear infinite; }
+  .ip-pulse { animation: ip-flow 2.4s linear infinite; }
+  .ip-out { animation: ip-flow 2.4s linear infinite, ip-late var(--ip-loop) linear infinite; }
+  .ip-float { animation: ip-float 4.5s ease-in-out infinite; }
+
+  .ip-bar { animation: ip-bar var(--ip-loop) ease-in-out infinite; }
+  .ip-t1 { animation: ip-t1 var(--ip-loop) linear infinite; }
+  .ip-t2 { animation: ip-t2 var(--ip-loop) linear infinite; }
+  .ip-t3 { animation: ip-t3 var(--ip-loop) linear infinite; }
+  .ip-p1 { animation: ip-p1 var(--ip-loop) ease-out infinite; }
+  .ip-p2 { animation: ip-p2 var(--ip-loop) ease-out infinite; }
+  .ip-p4 { animation: ip-p4 var(--ip-loop) ease-out infinite; }
+  .ip-knob { animation: ip-knob var(--ip-loop) ease-out infinite; }
+  .ip-late { animation: ip-late var(--ip-loop) linear infinite; }
+  .ip-btn-on, .ip-done { animation: ip-done var(--ip-loop) linear infinite; }
+  .ip-wait { animation: ip-wait var(--ip-loop) linear infinite; }
+  .ip-wave { animation: ip-w0 var(--ip-loop) linear infinite; }
+  .ip-w1 { animation-name: ip-w1; }
+  .ip-w2 { animation-name: ip-w2; }
+
+  .ip-graphic:not(.is-playing) * { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ip-pulse { opacity: 0; }
+}
+
+/* Counterclockwise */
+@keyframes ip-spin { to { transform: rotate(-360deg); } }
+@keyframes ip-flow { to { stroke-dashoffset: -100; } }
+@keyframes ip-float { 50% { transform: translateY(-9px); } }
+@keyframes ip-bar {
+  0%, 6% { transform: scaleX(0); }
+  18%, 22% { transform: scaleX(.33); }
+  32%, 36% { transform: scaleX(.66); }
+  47%, 96% { transform: scaleX(1); opacity: 1; }
+  99% { transform: scaleX(1); opacity: 0; }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+@keyframes ip-t1 { 0%, 18% { opacity: 0; } 21%, 96% { opacity: var(--ip-on, 1); } 99%, 100% { opacity: 0; } }
+@keyframes ip-t2 { 0%, 32% { opacity: 0; } 35%, 96% { opacity: var(--ip-on, 1); } 99%, 100% { opacity: 0; } }
+@keyframes ip-t3 { 0%, 46% { opacity: 0; } 49%, 96% { opacity: var(--ip-on, 1); } 99%, 100% { opacity: 0; } }
+@keyframes ip-p1 { 0%, 18% { transform: scale(0); } 21% { transform: scale(1.25); } 23%, 96% { transform: scale(1); } 99%, 100% { transform: scale(0); } }
+@keyframes ip-p2 { 0%, 32% { transform: scale(0); } 35% { transform: scale(1.25); } 37%, 96% { transform: scale(1); } 99%, 100% { transform: scale(0); } }
+@keyframes ip-p4 { 0%, 58% { transform: scale(0); } 61% { transform: scale(1.25); } 63%, 96% { transform: scale(1); } 99%, 100% { transform: scale(0); } }
+@keyframes ip-knob { 0%, 46% { transform: translateX(-11px); } 49%, 96% { transform: none; } 99%, 100% { transform: translateX(-11px); } }
+@keyframes ip-late { 0%, 49% { opacity: 0; } 53%, 96% { opacity: var(--ip-on, 1); } 99%, 100% { opacity: 0; } }
+@keyframes ip-done { 0%, 60% { opacity: 0; } 63%, 96% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes ip-wait { 0%, 60% { opacity: 1; } 62%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes ip-w0 { 0%, 64% { opacity: 0; } 66%, 74% { opacity: 1; } 78% { opacity: 0; } 80%, 90% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes ip-w1 { 0%, 66% { opacity: 0; } 68%, 74% { opacity: 1; } 78%, 80% { opacity: 0; } 82%, 90% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes ip-w2 { 0%, 68% { opacity: 0; } 70%, 74% { opacity: 1; } 78%, 82% { opacity: 0; } 84%, 90% { opacity: 1; } 94%, 100% { opacity: 0; } }

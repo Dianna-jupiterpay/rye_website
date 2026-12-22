@@ -1,0 +1,110 @@
+/* Build profile graphic: the Add Customer window over the gradient.
+   These colors come from the Rye app screen, not the website palette. */
+.bp-graphic {
+  --bp-title: #142c66;
+  --bp-text: #14182b;
+  --bp-page: #dee7f3;
+  --bp-panel: #ffffff;
+  --bp-field: #f5f6fa;
+  --bp-border: #d3d8e6;
+  --bp-focus: #4263eb;
+  --bp-disabled: #8792b4;
+  --bp-loop: 12s;
+
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+
+/* Square, to match the other customer loyalty steps. The class is doubled
+   so this wins over the 4/3 ratio in StepCard.css. */
+.bp-graphic.bp-graphic { aspect-ratio: 1 / 1; }
+
+/* Window */
+.bp-shadow { fill: var(--bp-title); opacity: .1; }
+.bp-page { fill: var(--bp-page); }
+.bp-title { fill: var(--bp-title); font-size: 27px; font-weight: 700; }
+.bp-panel-shadow { fill: var(--bp-title); opacity: .12; }
+.bp-panel { fill: var(--bp-panel); }
+
+/* Form */
+.bp-label { fill: var(--bp-text); font-size: 19px; font-weight: 600; }
+.bp-input { fill: var(--bp-field); stroke: var(--bp-border); stroke-width: 1.5; }
+.bp-focus { fill: var(--bp-panel); stroke: var(--bp-focus); stroke-width: 2.5; opacity: 0; }
+.bp-value { fill: var(--bp-text); font-size: 20px; }
+.bp-chevron { fill: none; stroke: var(--bp-text); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.bp-checkbox { fill: var(--bp-panel); stroke: #b9bfd0; stroke-width: 1.5; }
+
+/* Footer */
+.bp-footer { fill: var(--bp-field); }
+.bp-line { stroke: var(--bp-border); stroke-width: 1.5; }
+.bp-cancel { fill: var(--bp-panel); stroke: var(--bp-border); stroke-width: 1.5; }
+.bp-save { fill: var(--bp-disabled); }
+.bp-save--ready { fill: var(--bp-title); }
+.bp-button-text { fill: var(--bp-text); font-size: 21px; font-weight: 600; text-anchor: middle; }
+.bp-button-text--save { fill: #ffffff; }
+.bp-tap { fill: var(--bp-text); opacity: 0; }
+.bp-tap--light { fill: #ffffff; }
+
+/* The styles above are the finished state, so reduced-motion
+   visitors get a complete still picture. */
+.bp-pick-before,
+.bp-unsaved { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bp-filled { animation: bp-filled var(--bp-loop) linear infinite; }
+  .bp-char {
+    animation-duration: var(--bp-loop);
+    animation-timing-function: step-end;
+    animation-iteration-count: infinite;
+    animation-delay: calc(var(--i, 0) * .05s);
+    animation-fill-mode: backwards;
+  }
+  .bp-char--number { animation-name: bp-type-number; }
+  .bp-char--first { animation-name: bp-type-first; }
+  .bp-char--last { animation-name: bp-type-last; }
+  .bp-char--phone { animation-name: bp-type-phone; }
+  .bp-char--address { animation-name: bp-type-address; }
+  .bp-char--city { animation-name: bp-type-city; }
+  .bp-char--state { animation-name: bp-type-state; }
+  .bp-char--zip { animation-name: bp-type-zip; }
+  .bp-char--loyalty { animation-name: bp-type-loyalty; }
+
+  /* --at is when the field is touched, in seconds */
+  .bp-focus { animation: bp-focus var(--bp-loop) linear calc(var(--at, 0) * 1s) infinite backwards; }
+  .bp-tap { animation: bp-tap var(--bp-loop) ease-out calc(var(--at, 0) * 1s) infinite backwards; }
+
+  .bp-pick { animation: bp-pick var(--bp-loop) linear infinite; }
+  .bp-pick-before { animation: bp-pick-before var(--bp-loop) linear infinite; }
+  .bp-ready { animation: bp-ready var(--bp-loop) linear infinite; }
+  .bp-saved { animation: bp-saved var(--bp-loop) linear infinite; }
+  .bp-unsaved { animation: bp-unsaved var(--bp-loop) linear infinite; }
+
+  .bp-graphic:not(.is-playing) * { animation-play-state: paused; }
+}
+
+/* Typing, one start time per field */
+@keyframes bp-type-number { 0% { fill-opacity: 0; } 4.2% { fill-opacity: 1; } 95%, 100% { fill-opacity: 0; } }
+@keyframes bp-type-first { 0% { fill-opacity: 0; } 9.2% { fill-opacity: 1; } 95%, 100% { fill-opacity: 0; } }
+@keyframes bp-type-last { 0% { fill-opacity: 0; } 14.2% { fill-opacity: 1; } 95%, 100% { fill-opacity: 0; } }
+@keyframes bp-type-phone { 0% { fill-opacity: 0; } 19.2% { fill-opacity: 1; } 95%, 100% { fill-opacity: 0; } }
+@keyframes bp-type-address { 0% { fill-opacity: 0; } 33.3% { fill-opacity: 1; } 95%, 100% { fill-opacity: 0; } }
+@keyframes bp-type-city { 0% { fill-opacity: 0; } 40.8% { fill-opacity: 1; } 95%, 100% { fill-opacity: 0; } }
+@keyframes bp-type-state { 0% { fill-opacity: 0; } 45.8% { fill-opacity: 1; } 95%, 100% { fill-opacity: 0; } }
+@keyframes bp-type-zip { 0% { fill-opacity: 0; } 49.2% { fill-opacity: 1; } 95%, 100% { fill-opacity: 0; } }
+@keyframes bp-type-loyalty { 0% { fill-opacity: 0; } 54.2% { fill-opacity: 1; } 95%, 100% { fill-opacity: 0; } }
+@keyframes bp-filled { 0%, 91% { opacity: 1; } 93.5%, 99.9% { opacity: 0; } 100% { opacity: 1; } }
+
+/* Field highlight and taps */
+@keyframes bp-focus { 0% { opacity: 0; } .5%, 5% { opacity: 1; } 5.5%, 100% { opacity: 0; } }
+@keyframes bp-tap { 0% { opacity: 0; transform: scale(.15); } 1.5% { opacity: .35; transform: scale(.4); } 5.5%, 100% { opacity: 0; transform: scale(1); } }
+
+/* Customer type */
+@keyframes bp-pick { 0%, 30% { opacity: 0; } 31%, 91% { opacity: 1; } 93.5%, 100% { opacity: 0; } }
+@keyframes bp-pick-before { 0%, 30% { opacity: 1; } 31%, 93% { opacity: 0; } 95%, 100% { opacity: 1; } }
+
+/* Save turns on, then is tapped */
+@keyframes bp-ready { 0%, 60% { opacity: 0; } 62%, 91% { opacity: 1; } 93.5%, 100% { opacity: 0; } }
+@keyframes bp-saved { 0%, 69% { opacity: 0; } 70%, 91% { opacity: 1; } 93%, 100% { opacity: 0; } }
+@keyframes bp-unsaved { 0%, 69% { opacity: 1; } 70%, 93% { opacity: 0; } 95%, 100% { opacity: 1; } }

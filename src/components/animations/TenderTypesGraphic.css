@@ -1,0 +1,100 @@
+/* Tender types graphic: flat, front-facing POS terminal.
+   Colors read the Rye tokens (rye-color-tokens.css). The hex after each
+   token is a fallback for pages where the tokens are not loaded. */
+.tt-graphic {
+  --tt-accent: var(--rye-500, #ef990f);
+  --tt-ok: var(--mint-500, #3eb8a1);
+  --tt-ink: var(--navy-900, #002c65);
+  --tt-on-dark: var(--eggnog-50, #fff6e7);
+  --tt-loop: 10s;
+
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+
+/* Terminal */
+.tt-shadow { fill: var(--navy-900, #002c65); opacity: .16; }
+.tt-body { fill: var(--rocks-950, #1a1a1e); }
+.tt-edge { fill: none; stroke: var(--rocks-700, #57585e); stroke-width: 2.5; }
+.tt-neck { fill: var(--rocks-800, #424247); }
+.tt-neck-shade { fill: var(--rocks-950, #1a1a1e); opacity: .55; }
+.tt-base { fill: var(--rocks-900, #2d2e32); }
+.tt-base-light { fill: none; stroke: var(--rocks-600, #6e6f75); stroke-width: 2.5; stroke-linecap: round; }
+.tt-cam { fill: var(--rocks-700, #57585e); }
+.tt-led { fill: var(--tt-ok); }
+
+/* Tender screen */
+.tt-screen { fill: var(--clear-spirits, #ffffff); }
+.tt-bar { fill: var(--navy-50, #f1f7ff); }
+.tt-head { fill: var(--tt-ink); font-size: 25px; font-weight: 600; }
+.tt-close { fill: none; stroke: var(--rocks-600, #6e6f75); stroke-width: 3; stroke-linecap: round; }
+.tt-row { fill: var(--navy-100, #d7dfeb); }
+.tt-row-default { fill: var(--tt-accent); }
+.tt-row-custom { fill: var(--mint-200, #b6ded4); }
+.tt-rowtext { fill: var(--tt-ink); font-size: 25px; font-weight: 600; }
+.tt-icon { fill: none; stroke: var(--tt-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.tt-pill { fill: var(--tt-ink); }
+.tt-pilltext { fill: var(--tt-on-dark); font-size: 19px; font-weight: 600; text-anchor: middle; }
+.tt-slot { fill: none; stroke: var(--rocks-500, #86878e); stroke-width: 2.5; stroke-dasharray: 8 6; }
+.tt-add { fill: var(--navy-700, #385784); font-size: 23px; font-weight: 600; text-anchor: middle; }
+.tt-add-sm { font-size: 19px; }
+.tt-amount { fill: var(--navy-50, #f1f7ff); }
+.tt-total { fill: var(--tt-ink); font-size: 44px; font-weight: 500; text-anchor: end; }
+.tt-due { fill: var(--rocks-600, #6e6f75); font-size: 18px; text-anchor: end; }
+.tt-chip-on { fill: var(--tt-ok); }
+.tt-chiptext { fill: var(--tt-ink); font-size: 19px; font-weight: 600; text-anchor: middle; }
+.tt-quick { fill: var(--tt-ink); font-size: 22px; font-weight: 600; text-anchor: middle; }
+.tt-key { fill: var(--navy-900, #002c65); }
+.tt-keytext { fill: var(--tt-on-dark); font-size: 25px; font-weight: 600; text-anchor: middle; }
+.tt-tap { fill: var(--tt-ink); opacity: 0; }
+.tt-empty, .tt-empty2 { opacity: 0; }
+
+/* Motion. The styles above are the finished state, so reduced-motion
+   visitors get a complete still picture. */
+@media (prefers-reduced-motion: no-preference) {
+  .tt-tap1 { animation: tt-tap1 var(--tt-loop) ease-out infinite; }
+  .tt-a { animation: tt-a var(--tt-loop) linear infinite; }
+  .tt-pop { animation: tt-pop var(--tt-loop) ease-out infinite; }
+
+  .tt-tap2 { animation: tt-tap2 var(--tt-loop) ease-out infinite; }
+  .tt-empty { animation: tt-empty var(--tt-loop) linear infinite; }
+  .tt-custom { animation: tt-custom var(--tt-loop) linear infinite; }
+  .tt-ch { animation: tt-type var(--tt-loop) step-end infinite; }
+  .tt-ch0 { animation-delay: -0.77s; }
+  .tt-ch1 { animation-delay: -0.70s; }
+  .tt-ch2 { animation-delay: -0.63s; }
+  .tt-ch3 { animation-delay: -0.56s; }
+  .tt-ch4 { animation-delay: -0.49s; }
+  .tt-ch5 { animation-delay: -0.42s; }
+  .tt-ch6 { animation-delay: -0.35s; }
+  .tt-ch7 { animation-delay: -0.28s; }
+  .tt-ch8 { animation-delay: -0.21s; }
+  .tt-ch9 { animation-delay: -0.14s; }
+  .tt-ch10 { animation-delay: -0.07s; }
+
+  .tt-tap3 { animation: tt-tap3 var(--tt-loop) ease-out infinite; }
+  .tt-empty2 { animation: tt-empty2 var(--tt-loop) linear infinite; }
+  .tt-chip1 { animation: tt-chip1 var(--tt-loop) ease-out infinite; }
+  .tt-chip2 { animation: tt-chip2 var(--tt-loop) ease-out infinite; }
+
+  .tt-graphic:not(.is-playing) * { animation-play-state: paused; }
+}
+
+/* 1. Default tender */
+@keyframes tt-tap1 { 0%, 7% { opacity: 0; transform: scale(.15); } 9% { opacity: .35; transform: scale(.4); } 14%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes tt-a { 0%, 9% { opacity: 0; } 11%, 90% { opacity: 1; } 93%, 100% { opacity: 0; } }
+@keyframes tt-pop { 0%, 11% { opacity: 0; transform: scale(0); } 14% { opacity: 1; transform: scale(1.12); } 16%, 90% { opacity: 1; transform: scale(1); } 93%, 100% { opacity: 0; transform: scale(1); } }
+
+/* 2. Custom tender */
+@keyframes tt-tap2 { 0%, 26% { opacity: 0; transform: scale(.15); } 28% { opacity: .35; transform: scale(.4); } 33%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes tt-empty { 0%, 28% { opacity: 1; } 30%, 91% { opacity: 0; } 94%, 100% { opacity: 1; } }
+@keyframes tt-custom { 0%, 28% { opacity: 0; } 30%, 90% { opacity: 1; } 91.5%, 100% { opacity: 0; } }
+@keyframes tt-type { 0% { fill-opacity: 0; } 40% { fill-opacity: 1; } 100% { fill-opacity: 0; } }
+
+/* 3. Foreign currency */
+@keyframes tt-tap3 { 0%, 52% { opacity: 0; transform: scale(.15); } 54% { opacity: .35; transform: scale(.4); } 59%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes tt-empty2 { 0%, 54% { opacity: 1; } 56%, 91% { opacity: 0; } 94%, 100% { opacity: 1; } }
+@keyframes tt-chip1 { 0%, 55% { opacity: 0; transform: scale(0); } 58% { opacity: 1; transform: scale(1.12); } 60%, 90% { opacity: 1; transform: scale(1); } 93%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes tt-chip2 { 0%, 59% { opacity: 0; transform: scale(0); } 62% { opacity: 1; transform: scale(1.12); } 64%, 90% { opacity: 1; transform: scale(1); } 93%, 100% { opacity: 0; transform: scale(1); } }

@@ -1,0 +1,132 @@
+/* Online orders graphic: flat, front-facing POS terminal and receipt printer.
+   Colors read the Rye tokens (rye-color-tokens.css). The hex after each
+   token is a fallback for pages where the tokens are not loaded. */
+.oo-graphic {
+  --oo-accent: var(--rye-500, #ef990f);
+  --oo-mint: var(--mint-500, #3eb8a1);
+  --oo-ink: var(--navy-900, #002c65);
+  --oo-on-dark: var(--eggnog-50, #fff6e7);
+  --oo-loop: 12s;
+
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+
+/* Terminal and printer */
+.oo-shadow { fill: var(--navy-900, #002c65); opacity: .16; }
+.oo-body { fill: var(--rocks-950, #1a1a1e); }
+.oo-edge { fill: none; stroke: var(--rocks-700, #57585e); stroke-width: 2.5; }
+.oo-neck { fill: var(--rocks-800, #424247); }
+.oo-neck-shade { fill: var(--rocks-950, #1a1a1e); opacity: .55; }
+.oo-base { fill: var(--rocks-900, #2d2e32); }
+.oo-base-light { fill: none; stroke: var(--rocks-600, #6e6f75); stroke-width: 2.5; stroke-linecap: round; }
+.oo-cam { fill: var(--rocks-700, #57585e); }
+.oo-slot { fill: var(--rocks-700, #57585e); }
+.oo-seam { fill: none; stroke: var(--rocks-800, #424247); stroke-width: 2.5; }
+.oo-led { fill: var(--oo-mint); }
+
+/* Orders screen */
+.oo-screen { fill: var(--clear-spirits, #ffffff); }
+.oo-bar { fill: var(--navy-50, #f1f7ff); }
+.oo-head { fill: var(--oo-ink); font-size: 30px; font-weight: 600; }
+.oo-tabs { fill: var(--clear-spirits, #ffffff); stroke: var(--rocks-200, #d1d2db); stroke-width: 2; }
+.oo-tab-on { fill: var(--navy-900, #002c65); }
+.oo-tabtext { fill: var(--oo-ink); font-size: 27px; font-weight: 600; }
+.oo-tabtext-on { fill: var(--oo-on-dark); }
+.oo-mid { text-anchor: middle; }
+.oo-count { fill: var(--navy-100, #d7dfeb); }
+.oo-count-on { fill: var(--navy-700, #385784); }
+.oo-counttext { fill: var(--oo-ink); font-size: 23px; font-weight: 600; text-anchor: middle; }
+.oo-counttext-on { fill: var(--clear-spirits, #ffffff); }
+.oo-thead { fill: var(--navy-900, #002c65); }
+.oo-th { fill: var(--oo-on-dark); font-size: 26px; font-weight: 600; }
+.oo-cell { fill: var(--oo-ink); font-size: 32px; }
+.oo-order { fill: var(--oo-ink); font-size: 32px; font-weight: 600; }
+.oo-bold { font-weight: 600; }
+.oo-end { text-anchor: end; }
+.oo-line { stroke: var(--rocks-200, #d1d2db); stroke-width: 1.5; }
+.oo-rownew { fill: var(--rye-100, #f9e4ce); }
+.oo-icon { fill: none; stroke: var(--oo-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.oo-ok { fill: var(--oo-mint); }
+.oo-tick { fill: none; stroke: var(--oo-ink); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.oo-btn { fill: var(--clear-spirits, #ffffff); stroke: var(--rocks-300, #b7b8c1); stroke-width: 2; }
+.oo-btntext { fill: var(--oo-ink); font-size: 26px; font-weight: 600; text-anchor: middle; }
+.oo-tap { fill: var(--oo-ink); opacity: 0; }
+
+/* Notifications */
+.oo-bell { fill: none; stroke: var(--oo-ink); stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; }
+.oo-badge-dot { fill: var(--oo-accent); }
+.oo-badge-text { fill: var(--oo-ink); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.oo-toast-card { fill: var(--navy-900, #002c65); }
+.oo-toast-dot { fill: var(--oo-accent); }
+.oo-toast2 .oo-toast-dot { fill: var(--oo-mint); }
+.oo-toast-icon { fill: none; stroke: var(--oo-ink); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.oo-toast-title { fill: var(--oo-on-dark); font-size: 31px; font-weight: 600; }
+.oo-toast-sub { fill: var(--navy-200, #bbc7d8); font-size: 25px; }
+
+/* Receipt */
+.oo-paper-sheet { fill: var(--clear-spirits, #ffffff); stroke: var(--rocks-300, #b7b8c1); stroke-width: 2; }
+.oo-r { fill: var(--oo-ink); font-size: 21px; }
+.oo-r-head { fill: var(--oo-ink); font-size: 24px; font-weight: 600; text-anchor: middle; }
+.oo-r-dash { fill: none; stroke: var(--rocks-500, #86878e); stroke-width: 2; stroke-dasharray: 5 4; }
+
+/* Finished state, also shown to reduced-motion visitors */
+.oo-view-pending, .oo-before, .oo-toast2 { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .oo-bell { animation: oo-bell var(--oo-loop) ease-in-out infinite; }
+  .oo-badge { animation: oo-badge var(--oo-loop) ease-out infinite; }
+  .oo-toast1 { animation: oo-toast1 var(--oo-loop) ease-out infinite; }
+  .oo-before { animation: oo-before var(--oo-loop) linear infinite; }
+  .oo-after { animation: oo-after var(--oo-loop) linear infinite; }
+  .oo-rows { animation: oo-rows var(--oo-loop) ease-in-out infinite; }
+  .oo-new { animation: oo-new var(--oo-loop) ease-out infinite; }
+  .oo-tap-load { animation: oo-tap-load var(--oo-loop) ease-out infinite; }
+  .oo-view-pending { animation: oo-view-pending var(--oo-loop) linear infinite; }
+  .oo-view-posted { animation: oo-view-posted var(--oo-loop) linear infinite; }
+  .oo-toast2 { animation: oo-toast2 var(--oo-loop) ease-out infinite; }
+  .oo-tender { animation: oo-tender var(--oo-loop) ease-out infinite; }
+  .oo-tap-receipt { animation: oo-tap-receipt var(--oo-loop) ease-out infinite; }
+  .oo-paper { animation: oo-paper var(--oo-loop) linear infinite; }
+
+  .oo-graphic:not(.is-playing) * { animation-play-state: paused; }
+}
+
+/* 1. New order notification */
+@keyframes oo-bell {
+  0%, 6% { transform: rotate(0); }
+  8% { transform: rotate(16deg); }
+  10% { transform: rotate(-14deg); }
+  12% { transform: rotate(10deg); }
+  14% { transform: rotate(-6deg); }
+  16%, 100% { transform: rotate(0); }
+}
+@keyframes oo-badge { 0%, 7% { transform: scale(0); } 10% { transform: scale(1.3); } 12%, 92% { transform: scale(1); } 95%, 100% { transform: scale(0); } }
+@keyframes oo-toast1 { 0%, 6% { opacity: 0; transform: translateX(70px); } 10%, 35% { opacity: 1; transform: none; } 38%, 100% { opacity: 0; transform: translateY(-16px); } }
+
+/* 2. Order joins the Pending tab, then is loaded and posted */
+@keyframes oo-before { 0%, 19% { opacity: 1; } 21%, 96% { opacity: 0; } 97%, 100% { opacity: 1; } }
+@keyframes oo-after { 0%, 19% { opacity: 0; } 21%, 95% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes oo-rows { 0%, 17% { transform: translateY(-80px); } 22%, 60% { transform: none; } 61%, 100% { transform: translateY(-80px); } }
+@keyframes oo-new { 0%, 20% { opacity: 0; } 24%, 60% { opacity: 1; } 61%, 100% { opacity: 0; } }
+@keyframes oo-tap-load { 0%, 34% { opacity: 0; transform: scale(.15); } 36% { opacity: .35; transform: scale(.4); } 40%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes oo-view-pending { 0%, 100% { opacity: 1; } }
+@keyframes oo-view-posted { 0%, 38% { opacity: 0; } 41%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+
+/* 3. Online payment is already applied */
+@keyframes oo-toast2 { 0%, 43% { opacity: 0; transform: translateX(70px); } 47%, 89% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: translateY(-16px); } }
+@keyframes oo-tender { 0%, 44% { transform: scale(0); } 47% { transform: scale(1.1); } 49%, 97% { transform: scale(1); } 98%, 100% { transform: scale(0); } }
+
+/* 4. Receipt prints in short feeds */
+@keyframes oo-tap-receipt { 0%, 57% { opacity: 0; transform: scale(.15); } 59% { opacity: .35; transform: scale(.4); } 63%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes oo-paper {
+  0%, 61% { transform: translateY(168px); opacity: 1; }
+  63%, 64% { transform: translateY(126px); }
+  66%, 67% { transform: translateY(84px); }
+  69%, 70% { transform: translateY(42px); }
+  73%, 90% { transform: none; opacity: 1; }
+  93% { transform: none; opacity: 0; }
+  93.1%, 100% { transform: translateY(168px); opacity: 0; }
+}

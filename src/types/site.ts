@@ -29,6 +29,8 @@ export interface Step {
   body: string;
   /** Optional footnote under the step, e.g. "[Typical timing]". */
   meta?: string;
+  photo?: string;
+  photoAlt?: string;
 }
 
 export interface FeatureDetail {

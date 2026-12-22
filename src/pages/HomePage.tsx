@@ -6,11 +6,10 @@ import FeatureCard from '../components/FeatureCard/FeatureCard.tsx';
 import LogoStrip from '../components/LogoStrip/LogoStrip';
 import Placeholder from '../components/Placeholder/Placeholder.tsx';
 import StepCard from '../components/StepCard/StepCard';
-import StoryCard from '../components/StoryCard/StoryCard';
 import FaqAccordion from '../faq/FaqAccordion';
 import { getFaqsByScope } from '../faq/faqData';
 import { HOME_FEATURE_SLUGS, PLATFORM_TABS, getFeature } from '../data/features';
-import { HOME_TESTIMONIALS, ONBOARDING_STEPS_SHORT, STORE_COUNT_PLACEHOLDER } from '../data/content';
+import { ONBOARDING_STEPS_SHORT, STORE_COUNT_PLACEHOLDER } from '../data/content';
 import { PHONE_DISPLAY, ROUTES, TAGLINE } from '../data/site';
 import type { Feature } from './../types/site.ts';
 import './HomePage.css';
@@ -110,7 +109,16 @@ export default function HomePage() {
               aria-labelledby={`platform-tab-${tab.slug}`}
               className="home-platform__panel"
             >
-              <Placeholder label={tab.image} ratio="16/10" outlined />
+              {tabFeature?.photo ? (
+                <img
+                  src={tabFeature.photo}
+                  alt={tabFeature.name}
+                  className="home-platform__photo"
+                  loading="lazy"
+                />
+              ) : (
+                <Placeholder label={tab.image} ratio="16/10" outlined />
+              )}
               {tabFeature && (
                 <Link to={ROUTES.feature(tabFeature.slug)} className="text-link home-platform__panel-link">
                   More on {tabFeature.name.toLowerCase()} →
@@ -142,20 +150,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Owner stories */}
-      <section className="section section--lg section--warm section--bordered">
-        <div className="container">
-          <h2 className="section-title home-section-title">Independent owners run on Rye</h2>
-          <div className="card-row">
-            {HOME_TESTIMONIALS.map((t, i) => (
-              <StoryCard key={i} kind="testimonial" testimonial={t} />
-            ))}
-          </div>
-          <Link to={ROUTES.customers} className="text-link text-link--spaced">
-            Read more owner stories →
-          </Link>
-        </div>
-      </section>
 
       {/* FAQ */}
       <section className="section section--lg section--bordered">

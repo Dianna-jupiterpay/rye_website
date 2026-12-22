@@ -1,0 +1,96 @@
+/* Gift card graphics: GiftCard and GiftCardStores.
+   Colors read the Rye tokens (rye-color-tokens.css). The hex after each
+   token is a fallback for pages where the tokens are not loaded. */
+.gc-graphic {
+  --gc-ink: var(--navy-900, #002c65);
+  --gc-on-dark: var(--eggnog-50, #fff6e7);
+  --gc-rye: var(--rye-500, #ef990f);
+  --gc-mint: var(--mint-500, #3eb8a1);
+  --gc-loop: 8s;
+
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+
+/* Square, to match the other step cards. The class is doubled so this
+   wins over the 4/3 ratio in StepCard.css. */
+.gc-graphic.gc-graphic { aspect-ratio: 1 / 1; }
+
+/* Gift card */
+.gc-shadow { fill: var(--gc-ink); opacity: .16; }
+.gc-card { fill: var(--gc-ink); }
+.gc-ribbon { fill: var(--gc-rye); }
+.gc-bow { fill: var(--rye-400, #f1ad5d); stroke: var(--gc-ink); stroke-width: 4; stroke-linejoin: round; }
+.gc-knot { fill: var(--gc-rye); stroke: var(--gc-ink); stroke-width: 4; }
+.gc-brand { fill: var(--gc-rye); font-size: 104px; font-weight: 700; letter-spacing: -3px; }
+.gc-name { fill: var(--gc-on-dark); font-size: 44px; font-weight: 600; }
+.gc-balance { fill: var(--gc-on-dark); font-size: 70px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Activated pill */
+.gc-pill, .gc-badge { fill: var(--gc-mint); }
+.gc-badge { stroke: var(--clear-spirits, #ffffff); stroke-width: 5; }
+.gc-pill-text { fill: var(--gc-ink); font-size: 42px; font-weight: 600; text-anchor: middle; }
+.gc-tick { fill: none; stroke: var(--gc-ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Paths */
+.gc-path { fill: none; stroke: var(--gc-ink); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 14 18; }
+.gc-node { fill: var(--gc-ink); stroke: var(--clear-spirits, #ffffff); stroke-width: 4; }
+
+/* Stores */
+.gc-wall { fill: var(--clear-spirits, #ffffff); }
+.gc-sign { fill: var(--gc-ink); }
+.gc-store-name { fill: var(--gc-on-dark); font-size: 38px; font-weight: 600; text-anchor: middle; }
+.gc-awning { fill: var(--gc-rye); }
+.gc-awning--light { fill: var(--gc-on-dark); }
+.gc-glass { fill: var(--navy-100, #d7dfeb); }
+.gc-bottle { fill: var(--navy-700, #385784); }
+.gc-door { fill: var(--navy-800, #1e4275); }
+.gc-handle { fill: var(--gc-rye); }
+
+/* The styles above are the finished state, so reduced-motion
+   visitors get a complete still picture. */
+.gc-load-0,
+.gc-load-1 { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Graphic 1 */
+  .gc-float { animation: gc-float 5s ease-in-out infinite; }
+  .gc-load-0 { animation: gc-load-0 var(--gc-loop) step-end infinite; }
+  .gc-load-1 { animation: gc-load-1 var(--gc-loop) step-end infinite; }
+  .gc-load-2 { animation: gc-load-2 var(--gc-loop) step-end infinite; }
+  .gc-activated { animation: gc-activated var(--gc-loop) ease-out infinite; }
+
+  /* Graphic 2: --i lights up one store after another */
+  .gc-path {
+    animation:
+      gc-flow 1.2s linear infinite,
+      gc-live var(--gc-loop) linear calc(var(--i, 0) * .9s) infinite backwards;
+  }
+  .gc-connected { animation: gc-connected var(--gc-loop) ease-out calc(var(--i, 0) * .9s) infinite backwards; }
+
+  .gc-graphic:not(.is-playing) * { animation-play-state: paused; }
+}
+
+/* Graphic 1: the balance loads, then the card is activated */
+@keyframes gc-float { 50% { transform: translateY(-10px); } }
+@keyframes gc-load-0 { 0% { opacity: 1; } 16% { opacity: 0; } 95%, 100% { opacity: 1; } }
+@keyframes gc-load-1 { 0% { opacity: 0; } 16% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes gc-load-2 { 0% { opacity: 0; } 25% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes gc-activated {
+  0%, 32% { opacity: 0; transform: scale(.4); }
+  36% { opacity: 1; transform: scale(1.08); }
+  39%, 91% { opacity: 1; transform: scale(1); }
+  95%, 100% { opacity: 0; transform: scale(1); }
+}
+
+/* Graphic 2: dashes run from the card up to each store */
+@keyframes gc-flow { to { stroke-dashoffset: -64; } }
+@keyframes gc-live { 0%, 6% { opacity: .3; } 10%, 68% { opacity: 1; } 72%, 100% { opacity: .3; } }
+@keyframes gc-connected {
+  0%, 14% { opacity: 0; transform: scale(.4); }
+  17% { opacity: 1; transform: scale(1.15); }
+  19%, 68% { opacity: 1; transform: scale(1); }
+  72%, 100% { opacity: 0; transform: scale(1); }
+}
